@@ -1,4 +1,4 @@
-# PKI Control Plane
+# CoreCA
 
 A production-oriented PKI control plane built incrementally around an
 open-source certificate authority backend.

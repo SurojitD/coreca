@@ -1,9 +1,9 @@
-name: pki-control-plane
+name: coreca
 
 services:
   step-ca:
     image: smallstep/step-ca:${STEP_CA_VERSION}
-    container_name: pki-step-ca
+    container_name: coreca-step-ca
     restart: unless-stopped
 
     ports:
