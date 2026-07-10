@@ -1,0 +1,6 @@
+.git
+.env
+clients/demo
+infrastructure/step-ca/data
+**/*.key
+**/*.pem

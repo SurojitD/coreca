@@ -1,0 +1,46 @@
+name: pki-control-plane
+
+services:
+  step-ca:
+    image: smallstep/step-ca:${STEP_CA_VERSION}
+    container_name: pki-step-ca
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9000:9000"
+
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "${STEP_CA_NAME}"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "${STEP_CA_DNS_NAMES}"
+      DOCKER_STEPCA_INIT_PROVISIONER_NAME: "${STEP_CA_PROVISIONER}"
+      DOCKER_STEPCA_INIT_PASSWORD_FILE: "/run/secrets/step-ca-password"
+
+    volumes:
+      - ./infrastructure/step-ca/data:/home/step
+
+    secrets:
+      - step-ca-password
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "step",
+          "ca",
+          "health",
+          "--ca-url",
+          "https://localhost:9000",
+          "--root",
+          "/home/step/certs/root_ca.crt"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  step-ca-password:
+    file: ./infrastructure/step-ca/secrets/password.txt

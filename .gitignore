@@ -1,0 +1,31 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Secrets and private keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.jwk
+password.txt
+secrets/
+
+# Generated step-ca state
+infrastructure/step-ca/data/
+
+# Generated demo certificates
+clients/demo/*
+!clients/demo/.gitkeep
+!clients/demo/README.md
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
